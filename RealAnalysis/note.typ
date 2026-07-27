@@ -360,3 +360,87 @@
     + universal specification is true iff exists universal set
 ]) <russel_paradox_exercise>
 
+== Functions
+
+#definition(title: "functions", [
+    let $X, Y$ be sets, let $P(x, y)$ be property pertaining to object $x in X$ and $y in Y$, such that \
+    $forall x in X existsunique y in Y suchthat tack P(x, y)$ (sometimes known as *vertical line test*)
+
+    then define *function* $f : X -> Y$ defined by $P$ on *domain* $X$ and *range* $Y$ being the object that \
+    given any $x in X$ assigns unique $f(x) in Y$ for which $tack P(x, f(x))$, let $x in X, y in Y$ then
+    $
+        y = f(x) <==> tack P(x, y)
+    $
+]) <function_definition>
+
+#definition(title: "equality of functions", [
+    let $f: X -> Y$, $g: X -> Y$ be functions with same domain and range, they are *equal* $f = g$ iff \
+    $forall x in X s0 f(x) = g(x)$
+]) <function_equality_definition>
+
+#definition(title: "empty function", [
+    let $f : emptyset -> X$, then $f$ is *empty function*
+])
+
+#definition(title: "composition", [
+    let $f : X -> Y, g: Y -> Z$ be functions such that $range f = "domain" g$, then define *composition* \
+    $g compose f : X -> Z$ as functions as
+    $
+        (g compose f)(x) := g(f(x))
+    $
+]) <function_composition_definition>
+
+#lemma(title: "composition is associative", [
+    let $f : Z -> W, g : Y -> Z, h : Z -> Y$ be functions, then $f compose (g compose h) = (f compose g) compose h$
+]) <composition_associative_lemma>
+
+#definition(title: "injective functions", [
+    let $f : X -> Y$ be function, $x, x' in X$, then it is *injective* or *one-to-one* iff
+    $
+        x != x' => f(x) != f(x')
+    $
+]) <injective_function_definition>
+
+#definition(title: "surjective functions", [
+    let $f : X -> Y$ be function, then it is *surjective* or *onto* iff $f(X) = Y$
+    $
+        forall y in Y s0 exists x in X suchthat f(x) = y
+    $
+]) <surjective_function_definition>
+
+#definition(title: "bijective functions", [
+    let $f : X -> Y$ be function, then it is *bijective* or *invertible* iff it is both injective and surjective
+]) <bijective_function_definition>
+
+#definition(title: "inverse", [
+    let $f : X -> Y$ be bijective function, then define $f^(-1) : Y -> X$ as *inverse* of $f$ as
+    $
+        f(x) = y => f^(-1) (y) = x
+    $
+]) <inverse_function_definition>
+
+#exercise([
+    let $f, tilde(f) : X -> Y$ and $g, tilde(g) : Y -> Z$ be functions
+    + definition of function equality is reflexive, symmetric, and transitive
+    + if $f = tilde(f) and g = tilde(g) => g compose f = tilde(g) compose tilde(f)$
+    + if $f, g$ are both injective, then $g compose f$ is injective
+    + if $f, g$ are both surjective, then $g compose f$ is surjective
+    + let $h : emptyset -> X$, then 
+        - $h$ is injective on all $X$
+        - $h$ is surjective and bijective iff $X = emptyset$
+    + if $g compose f = g compose tilde(f)$ and $g$ is injective, then $f = tilde(f)$
+    + if $g compose f = tilde(g) compose f$ and $f$ is surjective, then $g = tilde(g)$
+    + if $g compose f$ is injective, then $f$ is injective
+    + if $g compose f$ is surjective, then $g$ is surjective
+    + if $f, g$ are bijective, then $g compose f$ is bijective and $(g compose f)^(-1) = f^(-1) compose g^(-1)$
+    + let $f$ be bijective, let $f^(-1) : Y -> X$ be its inverse, then
+        - $f^(-1) (f(x)) = x h0 forall x in X$
+        - $f(f^(-1) (y)) = y h0 forall y in Y$
+        - $f^(-1)$ is invertible and $(f^(-1))^(-1) = f$
+    + if $X subset Y$, define $iota_(X -> Y) : X -> Y$ as *inclusion map* by $iota_(X -> Y) (x) := x s0 forall x in X$, then
+        - if $X subset Y subset Z$ then $iota_(Y -> Z) compose iota_(X -> Y) = iota_(X -> Z)$
+        - $f = f compose iota_(X -> X) = iota_(Y -> Y) compose f$
+        - if $f$ is bijective, then $f compose f^(-1) = iota_(Y -> Y)$, and $f^(-1) compose f = iota_(X -> X)$
+        - if $A, B$ be disjoint sets, let $f : A -> Y$, let $g : B -> Y$ be functions, then $existsunique h : A union B -> Y$ such that $h compose iota_(X -> X union Y) = f$ and $h compose iota_(Y -> X union Y) = g$
+]) <function_exercise>
+
