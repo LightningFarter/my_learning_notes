@@ -444,3 +444,78 @@
         - if $A, B$ be disjoint sets, let $f : A -> Y$, let $g : B -> Y$ be functions, then $existsunique h : A union B -> Y$ such that $h compose iota_(X -> X union Y) = f$ and $h compose iota_(Y -> X union Y) = g$
 ]) <function_exercise>
 
+== Images and Inverse Images
+
+#definition(title: "image of sets", [
+    let $X, Y$ be sets, let $f : X -> Y$ be function, let $S subset X$ be set, define set $f(S)$
+    $
+        f(S) := {f(x) | x in S}
+    $
+    that $f(S) subset Y$ be the *image* of $S$ or also the *forward image*
+]) <image_set_definition>
+
+#definition(title: "inverse images", [
+    let $X, Y$ be sets, let $U subset Y$ be set, let $f : X -> Y$ be function, then define $f^(-1) (U)$ as *inverse image* of $U$ as
+    $
+        f^(-1) (U) := {x in X | f(x) in U}
+    $
+    equivalently
+    $
+        f(x) in U <==> x in f^(-1)(U)
+    $
+]) <inverse_image_definition>
+
+#axiom(title: "power set axiom", [
+    let $X, Y$ be sets, then $exists Y^X$ a set consist of all functions from $X$ to $Y$
+]) <power_set_axiom>
+
+#lemma([
+    let $X$ be set, then ${Y | Y subset X}$ is a set, which is the *power set* of $X$ also denoted as $2^X$
+]) <subset_sets_lemma>
+
+#axiom(title: "union", [
+    let $A$ be set, and $forall S in A, S$ is set, then $exists union.big A$ a set of elements of all its elements
+    $
+        x in union.big A <==> x in S "for some" S in A
+    $
+]) <union_axiom>
+
+#definition([
+    let $I$ be set $forall alpha in I s0 exists A_alpha$ be a set, then define union set $union.big_(alpha in I) A_alpha$ as
+    $
+        union.big_(alpha in I) A_alpha := union.big {A_alpha | alpha in I}
+    $
+    which $I$ is the *index set*, $alpha$ is the *label*, $A_alpha$ is the *family of sets*
+
+    then similarly define
+    $
+        inter.big_(alpha in I) A_alpha := {x in A_beta | x in A_alpha s0 forall alpha in I}
+    $
+]) <union_inter_family_set_definition>
+
+#exercise([
+    let $X, Y, I$ be set, let $f : X -> Y$ be function
+    + let $f$ be bijective, let $f^(-1) : Y -> X$ be its inverse, let $V subset Y$ be set, then $f^(-1)_"fwd" (V) = f^(-1)_"inv" (V)$
+    + let $S subset X$ be set, let $U subset Y$ be set, then
+        - $S subset f^(-1) (f(S))$
+        - $f(f^(-1) (U)) subset U$
+    + $f(A inter B) subset f(A) inter f(B)$
+    + $f(A) \\ f(B) subset f(A \\ B)$
+    + $f(A union B) = f(A) union f(B)$
+    + let $U, V subset Y$ be set, then
+        - $f^(-1) (U union V) = f^(-1)(U) union f^(-1)(V)$
+        - $f^(-1)(U inter V) = f^(-1)(U) inter f^(-1)(V)$
+        - $f^(-1)(U \\ V) = f^(-1)(U) \\ f^(-1)(V)$
+    + $f$ is surjective iff $f(f^(-1)(S)) = S s0 forall S subset Y$
+    + $f$ is injective iff $f^(-1)(f(S)) = S s0 forall S subset X$
+    + let $X' subset X, Y' subset Y$, then define *partial function* $f : X' -> Y'$, then collection of all partial functions is a set
+    + #axmref(<pairwise_union_set_axiom>) can be deducted from #axmref(<set_object_axiom>), #axmref(<singleton_pair_set_axiom>), and #axmref(<union_axiom>)
+    + if $beta, beta' in I$, for each $alpha in I$ assign a set $A_alpha$, then $ {x in A_beta | x in A_alpha s0 forall alpha in I} = {x in A_beta' | x in A_alpha s0 forall alpha in I} $ hence definition of $inter.big_(alpha in I) A_alpha$ does not depend on $beta$
+    + let $I, J$ be sets, for each $alpha in I union J s0 A_alpha$ is set, then
+        - $(union.big_(alpha in I) A_alpha) union (union.big_(alpha in J) A_alpha) = union.big_(alpha in I union J) A_alpha$
+        - if $I, J$ are non-empty, then $(inter.big_(alpha in I) A_alpha) inter (inter.big_(alpha in J) A_alpha) = inter.big_(alpha in I union J) A_alpha$
+    + let $I$ be non-empty, let $forall alpha in I s0 A_alpha subset X$, then
+        - $X \\ union.big_(alpha in I) A_alpha = inter.big_(alpha in I) (X \\ A_alpha)$
+        - $X \\ inter.big_(alpha in I) A_alpha = union.big_(alpha in I) (X \\ A_alpha)$
+]) <image_inverse_image_exercise>
+
