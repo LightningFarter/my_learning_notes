@@ -519,3 +519,72 @@
         - $X \\ inter.big_(alpha in I) A_alpha = union.big_(alpha in I) (X \\ A_alpha)$
 ]) <image_inverse_image_exercise>
 
+== Cartesian Products
+
+#definition(title: "ordered pairs", [
+    let $x, y$ be objects, then define *ordered pair* $(x, y)$ be new object of $x$ as first component and $y$ as second component
+
+    let $(x', y')$ be another ordered pair, then
+    $
+        (x, y) = (x', y') <==> x = x' and y = y'
+    $
+]) <ordered_pair_definition>
+
+#definition(title: "Cartesian product", [
+    let $X, Y$ be sets, then define *Cartesian product* $X times Y$ as
+    $
+        X times Y = {(x, y) | x in X, y in y}
+    $
+    equivalently, let $a$ denote ordered pair
+    $
+        a in (X times Y) <==> exists x in X s0 exists y in Y s0 a = (x, y)
+    $
+]) <cartesian_product_definition>
+
+#definition(title: "ordered n-tuple and n-fold Cartesian product", [
+    let $n in NN$, then define *n-tuple* $(x_i)_(1 <= i <= n)$ or $(x_1, dots, x_n)$ be collection of objects $x_i$ and refer $x_i$ as the $i$-th element of $(x_i)_(1 <= i <= n)$
+
+    let $(x_i)_(1 <= i <= n), (y_i)_(1 <= i <= n)$ be n-tuple, then
+    $
+        (x_i)_(1 <= i <= n) = (y_i)_(1 <= i <= n) <==> forall i in NN, s0 1 <= i <= n, s0 x_i = y_i
+    $
+
+    let $(X_i)_(1 <= i <= n)$ be ordered n-tuple of sets, then define *n-fold cartesian product* $product_(1 <= i <= n) X_i$ or $product_(i = 1)^n X_i$ or $X_1 times dots times X_n$ as
+    $
+        product_(i = 1)^n X_i := {(x_i)_(1 <= i <= n) | x_i in X_i forall 1 <= i <= n}
+    $
+]) <n_tuple_cartesian_product_definition>
+
+#remark([
+    - $product_(i = 1)^0 X_i = {()} != emptyset$
+    - denote $X^n$ as $product_(i = 1)^n X$
+])
+
+#lemma(title: "finite choice", [
+    let $n in NN, n >= 1$, for each $i in NN, 1 <= i <= n$ let $X_i$ be non-empty set, then
+    - $exists (x_i)_(1 <= i <= n) suchthat forall i in NN, 1 <= i <= n s0 x_i in X_i$
+    - $product_(i = 1)^n X_i != emptyset$
+]) <finite_choice_cartesian_lemma>
+
+#exercise([
+    let $x, y$ be objects, let $A, B, C, D, X, Y, Z$ be sets
+    + we can define ordered pair $(x, y)$ by ${x, {x, y}}$ or ${{x}, {x, y}}$
+    + if define n-tuple as surjective function $x : {i in NN | 1 <= i <= n} -> X$ with arbitrary set $X$, then write $x_i := x(i)$, and $x = (x_i)_(1 <= i <= n)$, then we satisfies the equality and Cartesian product above
+    + definition of ordered n-tuple equality satisfies reflexivity, symmetry, and transistivity axioms
+    + $A times (B union C) = (A times B) union (A times C)$
+    + $A times (B inter C) = (A times B) inter (A times C)$
+    + $A times (B \\ C) = (A times B) \\ (A times C)$
+    + $(A times B) inter (C times D) = (A inter C) times (B inter D)$
+    + let $A, B, C, D$ be non-empty, then
+        - $A times B subset C times D <==> A subset C and B subset D$
+        - $A times B = C times D <==> A = C and B = D$
+    + let $pi_(X times Y -> X) : X times Y -> X, pi_(X times Y -> Y) : X times Y -> Y$ be *co-ordinate functions* defined as $pi_(X times Y -> X) (x, y) := x$, $pi_(X times Y -> Y) (x, y) := y$, then $forall f: Z -> X s0 forall g : Z -> Y s0 existsunique h : Z -> X times Y$ such that $pi_(X times Y -> X) compose h = f, s0 pi_(X times Y -> Y) compose h = g$ whidh is the *direct sum* of $f, g$ denoted as \ $h = f plus.o g$
+    + let $X_1, dots, X_n$ be sets, then $product_(i = 1)^n X_i = emptyset <==> exists i in NN s0 1 <= i <= n in.rev X_i = emptyset$
+    + let $I, J$ be sets, and for all $alpha in I s0 A_alpha$ be a set, for all $beta in J s0 B_beta$ be a set, then \ $(Union_(alpha in I) A_alpha) inter (Union_(beta in J) B_beta) = Union_((alpha, beta) in I times J) (A_alpha inter B_beta)$
+    + let $f : X -> Y$ be function, define *graph* of $f$ be subset of $X times Y$ as ${(x, f(x)) | x in X}$, then
+        - let $f : X -> Y, tilde(f) : X -> Y$ be functions, then $f = tilde(f) <==> f$ has the same graph as $tilde(f)$
+        - let $G subset X times Y$ such that $forall x in X s0 existsunique y in Y in.rev (x, y) in G$, then $existsunique f : X -> Y$ with $G$ as its graph
+    + let $f : NN times NN -> NN$ be a function, let $c in NN$, then $exists a : NN -> NN$ be function such that $a(0) = c$ and $a(S(n)) = f(n, a(n)) h0 forall n in NN$
+    + let $NN'$ be another set satisfies #axmref(<peano_axioms>) with zero $0'$ and successor $S'$, then there exists bijection $f : NN -> NN'$
+]) <cartesian_product_exercise>
+
