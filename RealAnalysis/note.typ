@@ -399,6 +399,7 @@
     $
         x != x' => f(x) != f(x')
     $
+    denoted as $X arrow.hook Y$
 ]) <injective_function_definition>
 
 #definition(title: "surjective functions", [
@@ -406,6 +407,7 @@
     $
         forall y in Y s0 exists x in X suchthat f(x) = y
     $
+    denoted as $X arrow.twohead Y$
 ]) <surjective_function_definition>
 
 #definition(title: "bijective functions", [
@@ -587,4 +589,81 @@
     + let $f : NN times NN -> NN$ be a function, let $c in NN$, then $exists a : NN -> NN$ be function such that $a(0) = c$ and $a(S(n)) = f(n, a(n)) h0 forall n in NN$
     + let $NN'$ be another set satisfies #axmref(<peano_axioms>) with zero $0'$ and successor $S'$, then there exists bijection $f : NN -> NN'$
 ]) <cartesian_product_exercise>
+
+== Cardinality of Sets
+
+#definition(title: "equal cardinality", [
+    let $X, Y$ be sets, then $X, Y$ have *equal cardinality* iff $exists f : X -> Y$ be bijection
+]) <equal_cardinality_definition>
+
+#proposition([
+    let $X, Y, Z$ be sets, then
+    - $X$ has equal cardinality with $X$
+    - if $X$ has equal cardinality with $Y$, then $Y$ has equal cardinality with $X$
+    - if $X$ has equal cardinality with $Y$ and $Y$ has equal cardinality with $Z$, then $X$ has equal cardinality with $Z$
+]) <equal_cardinality_transision_reflexive_proposition>
+
+#definition(title: "cardinality number", [
+    let $n in NN, X$ be a set, then $X$ has *cardinality $n$* iff it has equal cardinality with ${i in NN | i < n }$ \
+    or $X$ jas *$n$ elements* iff it has cardinality $n$ \
+    and denote $[n] := {i in NN : i < n}$
+]) <cardinality_number_definition>
+
+#proposition(title: "uniqueness of cardinality", [
+    let $X$ be as set with cardinality $n$, then $X$ cannot have other cardinality.
+]) <cardinality_uniqueness_proposition>
+
+#lemma([
+    let $X$ be set with cardinality $n>1$, then $X$ is non-empty. \
+    if $x in X$ then $X - {x}$ has cardinality $m$ such that $S(m) = n$
+]) <leave_one_out_cardinality_lemma>
+
+#definition(title: "finite sets", [
+    a set $X$ is *finite* iff it has cardinality $n in NN$, otherwise it is *infinite* \
+    when $X$ is finite, denote cardinality of $X$ as $card(X)$
+]) <finite_sets_definition>
+
+#theorem([
+    $NN$ is infinite set
+]) <natural_number_infinite_theorem>
+
+#proposition(title: "cardianl arithmetic", [
+    let $X, Y$ be finite set
+    + let $x in.not X$, then $X union {x}$ is finite and $card(X union {x}) = card(X) + 1$
+    + $X union Y$ is finite and $card(X union Y) <= card(X) + card(Y)$
+        - $X inter Y = emptyset <==> card(X union Y) = card(X) + card(Y)$
+    + if $Z subset X$, then $Z$ is finite, and $card(Z) <= card(X)$
+        - if $Z != X$ then $card(Z) < card(X)$
+    + let $f : X -> Y$ be function, then
+        - $f(X)$ is finite set
+        - $card(f(X)) <= card(X)$
+        - if $f$ is injective, then $card(f(X)) = card(X)$
+    + $X times Y$ is finite, and $card(X times Y) = card(X) times card(Y)$
+    + $Y^X$ is finite, and $card(Y^X) = card(Y)^(card(X))$
+]) <cardinal_arithmetic_proposition>
+
+#exercise([
+    let $A, B, C$ be sets
+    + equal cardinality is an equivalence relation
+    + $card(X) = 0 <==> X = emptyset$
+    + let $n in NN, s0 f : [n] -> NN$, then $exists M in NN, s0 forall i in [n], s0 f(i) <= M$
+        - finite subsets of $NN$ are bounded
+    + $card(A times B) = card(B times A)$
+    + $card((A^B)^C) = card(A^(B times C))$
+        - let $a, b, c in NN$, then $(a^b)^c = a^(b c)$ and $a^b a^c = a^(b+c)$
+    + $A$ has *lesser or equal cardinality* to $B$ if $exists f : A arrow.hook B$
+        - if $A, B$ finite, then $card(A) <= card(B) <==> exists f : A arrow.hook B$
+    + $A != emptyset and exists f : A arrow.hook B ==> exists g : B arrow.twohead A$
+    + let $A, B$ be finite, then
+        - $A inter B, A union B$ are finite sets
+        - $card(A) + card(B) = card(A union B) + card(A inter B)$
+])
+
+#theorem(title: "pigeonhole principle", [
+    let $A_1, dots A_n$ be finite sets such that
+    $
+        card(Union_(i in [n]) A_i) >= n
+    $
+    then $exists i in [n] suchthat card(A_i) >= 2$
+]) <pigeonhole_principle_theorem>
 

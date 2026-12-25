@@ -28,47 +28,55 @@
 #let c-def = counter("def")
 #let c-ex  = counter("ex")
 #let c-exr = counter("exr")
+#let c-pro = counter("pro")
 
 #let make-env(kind, c: none, color: blue, title: none, body: content) = {
-  if c != none { c.step() }
+    if c != none { c.step() }
 
-  layout(size => {
-    let head = [
-      *#kind*
-      #if c != none { context [#c-ch.display("1").#c-sch.display("1").#c.display("1")] }
-      #if title != none { [*-- #title*] }
-    ]
+    layout(size => {
+        let head = [
+            *#kind*
+            #if c != none {
+                if c != c-pro {
+                    context [#c-ch.display("1").#c-sch.display("1").#c.display("1")]
+                }
+                else {
+                    context [#c.display("1")]
+                }
+            }
+            #if title != none { [*-- #title*] }
+        ]
 
-    let inner = [
-      #head
-      \
-      #body
-    ]
+        let inner = [
+            #head
+            \
+            #body
+        ]
 
-    // Measure at the current available width.
-    let probe = block(
-      width: 100%,
-      inset: (x: 10pt, y: 8pt),
-      radius: 6pt,
-    //   fill: color.lighten(85%),
-      stroke: (paint: color.darken(20%), thickness: 0.6pt),
-    )[ #inner ]
+        // Measure at the current available width.
+        let probe = block(
+            width: 100%,
+            inset: (x: 10pt, y: 8pt),
+            radius: 6pt,
+            //   fill: color.lighten(85%),
+            stroke: (paint: color.darken(20%), thickness: 0.6pt),
+        )[ #inner ]
 
-    let h = measure(probe, width: size.width).height
-    let half = 50% * size.height
+        let h = measure(probe, width: size.width).height
+        let half = 50% * size.height
 
-    // Only allow splitting if it's taller than half a page/container.
-    let allow_split = h > half
+        // Only allow splitting if it's taller than half a page/container.
+        let allow_split = h > half
 
-    block(
-      width: 100%,
-      breakable: allow_split,
-      inset: (x: 10pt, y: 8pt),
-      radius: 6pt,
-    //   fill: color.lighten(85%),
-      stroke: (paint: color.darken(20%), thickness: 0.6pt),
-    )[ #inner ]
-  })
+        block(
+            width: 100%,
+            breakable: allow_split,
+            inset: (x: 10pt, y: 8pt),
+            radius: 6pt,
+            //   fill: color.lighten(85%),
+            stroke: (paint: color.darken(20%), thickness: 0.6pt),
+        )[ #inner ]
+    })
 }
 
 
@@ -95,6 +103,7 @@
     #align(right)[□]
 ]))
 #let todo(text) = block(lightfill(red, [*TODO:* #text]))
+#let problem(title: none, body) = make-env("Problem", c: c-pro, color: col-ex, title: title, body: body)
 
 #let axmtxt(id) = context [ Axiom #counter("ch").at(id).first().#counter("sch").at(id).first().#( counter("axm").at(id).first()+1 )]
 #let thetxt(id) = context [ Theorem #counter("ch").at(id).first().#counter("sch").at(id).first().#( counter("thm").at(id).first()+1 )]
@@ -104,6 +113,7 @@
 #let deftxt(id) = context [ Definition #counter("ch").at(id).first().#counter("sch").at(id).first().#( counter("def").at(id).first()+1 )]
 #let extxt(id) = context [ Example #counter("ch").at(id).first().#counter("sch").at(id).first().#(counter("ex").at(id).first()+1 )]
 #let exetxt(id) = context [ Exercise #counter("ch").at(id).first().#counter("sch").at(id).first().#( counter("exr").at(id).first()+1 )]
+#let protxt(id) = context [ Problem #counter("pro").at(id).first()]
 
 #let axmref(id) = link(id, axmtxt(id))
 #let theref(id) = link(id, thetxt(id))
@@ -113,6 +123,7 @@
 #let defref(id) = link(id, deftxt(id))
 #let exref(id)  = link(id, extxt(id))
 #let exeref(id) = link(id, exetxt(id))
+#let proref(id) = link(id, protxt(id))
 
 #let s0 = h(0.2cm)
 #let h0 = h(0.5cm)
@@ -143,3 +154,5 @@
 #let Inter = $op(inter.big, limits: #true)$
 #let argmin = $op(arg min, limits: #true)$
 #let argmax = $op(arg max, limits: #true)$
+#let One = $bb(1)$
+#let card(x) = $"#"(#x)$
