@@ -657,7 +657,7 @@
     + let $A, B$ be finite, then
         - $A inter B, A union B$ are finite sets
         - $card(A) + card(B) = card(A union B) + card(A inter B)$
-])
+]) <natural_number_cardinalities_exercise>
 
 #theorem(title: "pigeonhole principle", [
     let $A_1, dots A_n$ be finite sets such that
@@ -666,4 +666,105 @@
     $
     then $exists i in [n] suchthat card(A_i) >= 2$
 ]) <pigeonhole_principle_theorem>
+
+#pagebreak()
+
+= Integers and Rationals
+
+== The Integers
+
+#definition(title: "Integers", [
+    an *integer* is an expression of the form $(a, b)^-$ with $a, b in NN$ \
+    let $x = (a, b)^-, s0 y = (c, d)^-$ then $x = y <==> a + d = c + b$ \
+    denote set of all integers as $ZZ$
+]) <integers_definition>
+
+#definition(title: "sum and product of integers", [
+    let $a, b, c, d in NN$ then
+    $
+        (a, b)^- + (c, d)^- & := (a + c, b + d)^- \
+        (a, b)^- times (c, d)^- & := (a c + b d, a d + b c)^-
+    $
+]) <sum_prod_integers_definition>
+
+#lemma(title: "addition and multiplication of integers are well-defined", [
+    let $a, b, c, d, e, f in NN$, if $(a, b)^- = (c, d)^-$ then
+    + $(a, b)^- + (e, f)^- = (c, d)^- + (e, f)^-$
+    + $(e, f)^- + (a, b)^- = (e, f)^- + (c, d)^-$
+    + $(a, b)^- times (e, f)^- = (c, d)^- times (e, f)^-$
+    + $(e, f)^- times (a, b)^- = (e, f)^- times (c, d)^-$
+]) <well_define_add_mul_integers_lemma>
+
+#definition(title: "natural numbers in integers", [
+    let $n in NN$, then define $n eq.triple (n, 0)^- in ZZ$
+])
+
+#definition(title: "negation of integers", [
+    let $a, b in NN => (a, b)^- in ZZ$ define *negation* of $(a, b)^-$ as
+    $
+        -(a, b)^- := (b, a)^-
+    $
+    in particular $a = (a, 0)^-$ then denote negation of $a$ as $-a = (0, a)^-$
+]) <integer_negation_definition>
+
+#lemma(title: "trichotomy of integers", [
+    let $x in ZZ$ then exactly one of the following is true
+    + $x = 0$
+    + $x = n suchthat n in NN, s0 n > 0$
+    + $x = -n suchthat n in NN, s0 n > 0$
+]) <trichotomy_integer_lemma>
+
+#proposition(title: "laws of algebra for integers (commutative ring)", [
+    let $x, y, z in ZZ$, then
+    $
+        x + y &= y + x \
+        (x + y) + z &= x + (y + z) \
+        x + 0 = 0 + x & = x \
+        x + (-x) = (-x) + x &= 0 \
+        x y &= y x \
+        (x y) z &= x (y z) \
+        x 1 = 1 x &= x \
+        x (y + z) &= x y + x z \
+        (y + z) x &= y x + z x
+    $
+]) <algebra_integer_ring_proposition>
+
+#definition(title: "subtraction", [
+    let $x, y in ZZ$, then define
+    $
+        x - y := x + (-y) = (x, y)^-
+    $
+]) <subtraction_definition>
+
+#proposition(title: "integers have no zero divisors", [
+    let $a, b in ZZ suchthat a b = 0$ then $a = 0 or b = 0$
+]) <int_no_zero_divisor_proposition>
+
+#corollary(title: "cancellation law for integers", [
+    let $a, b, c in ZZ suchthat a c = b c, s0 c != 0$, then $a = b$
+]) <cancellation_law_int_corollary>
+
+#definition(title: "order of the integers", [
+    let $n, m in ZZ$, then $n$ is *greater than or equal* to $m$ is denoted as $n >= m$ or $m <= n$ \
+    iff $exists a in NN, s0 n = m + a$ \
+    $n$ is *strictly grater* than $m$ denoted as $n > m$ or $m < n$ iff $n >= m and n != m$
+]) <integer_order_definition>
+
+#lemma(title: "properties of order for integers", [
+    let $a, b, c in ZZ$, then
+    + $a > b <=> a - b in NN$
+    + $a > b => a + c > b + c$
+    + $a > b and c > 0 => a c > b c$
+    + $a > b => -a < -b$
+    + $a > b and b > c => a > c$
+    + exactly one of $a > b, a < b, a = b$ is true
+]) <properties_integer_order_lemma>
+
+#exercise([
+    let $a, b, c, d, e, f in NN, s0 x, y, z in ZZ$ then
+    + equality on integers is equivalence relation
+    + $(a, b)^- = (c, d)^- ==> -(a, b)^- = -(c, d)^-$
+    + $(-1) times x = -x$
+    + principle of induction on natural numbers does not apply directly to integers
+]) <integers_exercises>
 
