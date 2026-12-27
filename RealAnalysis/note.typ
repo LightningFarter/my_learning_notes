@@ -768,3 +768,103 @@
     + principle of induction on natural numbers does not apply directly to integers
 ]) <integers_exercises>
 
+== The Rationals
+
+#definition(title: "rational number", [
+    let $a, b, c, d in ZZ, s0 b, d != 0$, define *rational number* in form of $(a, b)^div$ \
+    $(a, b)^div = (c, d)^div <==> a d = c b$ \
+    the set of rational number is denoted as $QQ$
+]) <rational_number_definition>
+
+#definition(title: "sum, product, and negation of rational number", [
+    let $(a, b)^div, (c, d)^div in QQ$, then define the sum
+    $
+        (a, b)^div + (c, d)^div := (a d + c b, b d)^div
+    $
+    the product
+    $
+        (a, b)^div times (c, d)^div := (a c, b d)^div
+    $
+    and the negation
+    $
+        -(a, b)^div := ((-a), b)^div
+    $
+]) <sum_prod_neg_rational_number_definition>
+
+#lemma([
+    the sum, product, and negation operations on rational numbers are well-defined
+]) <sum_prod_neg_rational_number_well_define_lemma>
+
+#definition([
+    let $a in ZZ$, then denote $(a, 1)^div in QQ$ as
+    $
+        a equiv (a, 1)^div
+    $
+    in rationals
+]) <rational_integer_short_hand_definition>
+
+#definition(title: "reciprocal", [
+    let $x = (a, b)^div in QQ, s0 x != 0$, then define *reciprocal* of non-zero rational $x$ as
+    $
+        x^(-1) := (b, a)^div
+    $
+]) <rational_reciprocal_definition>
+
+#proposition(title: "laws of algebra for rationals (field)", [
+    let $x, y, z in QQ$, then
+    $
+        x + y &= y + x \
+        (x + y) + z &= x + (y + z) \
+        x + 0 = 0 + x &= x \
+        x + (-x) = (-x) + x &= 0 \
+        x y &= y x \
+        (x y) z &= x (y z) \
+        x 1 = 1 x &= x \
+        x (y + z) &= x y + x z \
+        (y + z) x &= y x + z x \
+        x != 0 ==> x x^(-1) &= x^(-1) x = 1
+    $
+]) <algebra_rationals_proposition>
+
+#definition(title: "quotient", [
+    let $x, y in QQ$, then define the *quotient*
+    $
+        x / y equiv x \/y := x times y^(-1)
+    $
+]) <quotient_definition>
+
+#definition([
+    let $x in QQ$, then $x$ is *positive* iff $exists a, b in ZZ, s0 a, b > 0, s0 x = a / b$ \
+    $x$ is *negative* iff $exists y in QQ$ be positive such that $x = -y$
+]) <pos_neg_rational_definition>
+
+#lemma(title: "trichotomy or rationals", [
+    let $x in QQ$, then exactly one of the below is true
+    + $x = 0$
+    + $x$ is positive
+    + $x$ is negative
+]) <trichotomy_rational_lemma>
+
+#definition(title: "order of rationals", [
+    let $x, y in QQ$, then
+    - $x > y$ iff $x - y$ is positive rational number
+    - $x < y$ iff $x - y$ is negative rational number
+    - $x >= y$ iff $x > y or x = y$
+    - $x <= y$ iff $x < y or x = y$
+]) <order_rational_definition>
+
+#proposition(title: "order properties on rationals", [
+    let $x, y, z in QQ$, then
+    + exactly one of $x = y, s0 x > y, s0 x < y$ is true
+    + $x < y <==> y > x$
+    + $x < y and y < z => x < z$
+    + $x < y => x + z < y + z$
+    + $x < y and z > 0 ==> x z < y z$
+]) <order_properties_rational_proposition>
+
+#exercise([
+    let $x, y, z in QQ, s0 z < 0$ then
+    $
+        x < y => x z > y z
+    $
+]) <rational_exercise>
