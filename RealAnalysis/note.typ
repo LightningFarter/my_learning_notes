@@ -868,3 +868,81 @@
         x < y => x z > y z
     $
 ]) <rational_exercise>
+
+== Absolute Value and Exponentiation
+
+#definition(title: "absolute value", [
+    let $x in QQ$, then denote *absolute value* of $x$ as $abs(x)$ by
+    $
+        abs(x) := cases(
+            &x h1 x "possitive",
+            -&x h1 x "negative",
+            &0 h1 x = 0
+        )
+    $
+]) <absolute_value_rational_definition>
+
+#definition(title: "distance", [
+    let $x, y in QQ$, define *distance* between $x, y$ as
+    $
+        d(x, y) := abs(x - y)
+    $
+]) <distance_rational_definition>
+
+#proposition([
+    let $x, y, z in QQ$, then
+    + $abs(x) >= 0$ and $abs(x) = 0 <=> x = 0$
+    + $abs(x + y) <= abs(x) + abs(y)$
+    + $-y <= x <= y <=> y >= abs(x)$ in particular $-abs(x) <= x <= abs(x)$
+    + $abs(x y) = abs(x) abs(y)$ in particular $abs(-x) = abs(x)$
+    + $d(x, y) >= 0$ also $d(x, y) = 0 <=> x = y$
+    + $d(x, y) = d(y, x)$
+    + $d(x, z) <= d(x, y) + d(y, z)$
+]) <properties_abs_dist_rational_proposition>
+
+#definition(title: [$epsilon$-closeness], [
+    let $epsilon, x, y in QQ, s0 epsilon > 0$, then $y$ is *$epsilon$-close* to $x$ iff $d(y, x) <= epsilon$, denoted as $y approx_epsilon x$
+]) <epsilon_close_rational_definition>
+
+#proposition([
+    let $x, y, z, w, epsilon, delta in QQ$, with $epsilon, delta > 0$, then
+    + $x = y <==> forall epsilon > 0 s0 x approx_epsilon y$
+    + $x approx_epsilon y <=> y approx_epsilon x$
+    + $x approx_epsilon y and y approx_delta z => x approx_(epsilon + delta) z$
+    + $x approx_epsilon y and z approx_delta w => x + z approx_(epsilon + delta) y + w and x - z approx_(epsilon + delta) y - w$
+    + $x approx_epsilon y => forall delta > epsilon s0 x approx_delta y$
+    + $x approx_epsilon y and x approx_epsilon z and y <= w <= z => x approx_epsilon w$
+    + $x approx_epsilon y and z != 0 => x z approx_(epsilon abs(z)) y z$
+    + $x approx_epsilon y and z approx_delta w => x z approx_(epsilon abs(z) + delta abs(x) + epsilon delta) y w$
+]) <properties_epsilon_close_rational_proposition>
+
+#definition(title: "exponentiation to natural number", [
+    let $x in QQ, n in NN$, then define
+    + $x^0 := 1$ in particular $0^0 := 1$
+    + $x^(n+1) := x^n times n$
+]) <exponentiation_to_n_q_definition>
+
+#proposition([
+    let $x, y, in QQ, s0 n, m in NN$, then
+    + $x^n x^m = x^(n + m)$ and $(x^n)^m = x^(n m)$ and $(x y)^n = x^n y^n$
+    + $n > 0 => (x^n = 0 <=> x = 0)$
+    + $x >= y >= 0 => x^n >= y^n >= 0$ and $x > y >= 0 and n > 0 => x^n > y^n >= 0$
+    + $abs(x^n) = abs(x)^n$
+]) <q_exp_n_proposition>
+
+#definition(title: "exponentiation to negative number", [
+    let $x in QQ, s0 x != 0, s0 -n in ZZ, -n < 0$, then define $x^(-n) := 1 / x^n$
+]) <exponentiation_to_neg_n_q_definition>
+
+#proposition([
+    let $x, y in QQ, s0 x, y != 0, s0 n, m in ZZ$, then
+    + $x^n x^m = x^(n + m)$ and $(x^n)^m = x^(n m)$ and $(x y)^n = x^n y^n$
+    + $x >= y > 0 => (x^n >= y^n > 0 and n > 0) or (0 < x^n <= y^n and n < 0)$
+    + $x, y > 0 and n != 0 and x^n = y^n => x = y$
+    + $abs(x^n) = abs(x)^n$
+]) <q_exp_z_proposition>
+
+#exercise([
+    $forall N in ZZ^+ s0 2^N >= N$
+]) <abs_dist_rational_exercise>
+
