@@ -946,3 +946,48 @@
     $forall N in ZZ^+ s0 2^N >= N$
 ]) <abs_dist_rational_exercise>
 
+== Gaps in the Rational Numbers
+
+#proposition([
+    $
+        forall x in QQ, s0 existsunique n in NN, s0 n <= x < n+1
+    $
+    in particular, $forall x in QQ, exists N in NN, s0 N > x$
+]) <interpresenting_int_rational_proposition>
+
+#proposition([
+    $
+        forall x, y in QQ, x < y -> (exists z in QQ in.rev x < z < y)
+    $
+]) <interpresenting_rational_rational_proposition>
+
+#lemma([
+    every natrual number is either even or odd
+    $
+        forall n in NN, s0 exists k in NN, s0 n = 2k + 1 or n = 2k
+    $
+]) <natural_number_odd_even_parity_lemma>
+
+#lemma([
+    let $n in NN$ be odd, then $n^2$ is odd
+]) <odd_square_lemma>
+
+#lemma([
+    let $p, q in NN$, such that $p^2 = 2 q^2$, then $q < p$
+]) <numerator_strictly_smaller_lemma>
+
+#lemma(title: "principle of inifinite descent", [
+    define sequence $(a_n)_(n=0)^infinity$ to be *infinite descent* if $forall n in NN, s0 a_n > a_(n+1)$, then
+    + $exists.not (a_n)_(n = 0)^infinity subset NN suchthat forall n in NN, s0 a_n > a_(n+1)$
+]) <principle_infinite_descent_lemma>
+
+#proposition(title: [$sqrt(2) in.not QQ$], [
+    there does not exists any rational number $x$ such that $x^2 = 2$
+]) <sqrt_2_nin_q_proposition>
+
+#proposition([
+    $
+        forall epsilon (epsilon in QQ and s0 epsilon > 0 -> exists x (x in QQ and x > 0 and x^2 < 2 < (x + epsilon)^2))
+    $
+]) <rational_interpresent_2_proposition>
+

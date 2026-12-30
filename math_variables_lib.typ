@@ -133,7 +133,7 @@
 
 #let suchthat = " such that "
 #let mif = " if "
-#let existsunique = $exists excl s0$
+#let existsunique = $exists excl$
 #let rank = "rank"
 #let nullity = "nullity"
 #let null = "null"
