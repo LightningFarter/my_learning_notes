@@ -991,3 +991,43 @@
     $
 ]) <rational_interpresent_2_proposition>
 
+#pagebreak()
+
+= The Real Numbers
+
+== Cauchy Sequences
+
+#definition(title: "sequences", [
+    let $m, n in ZZ$, a *sequence* $(a_n)_(n=m)^infinity$ of rational numbers is any function of ${n in ZZ | n >= m} -> QQ$
+]) <sequence_definition>
+
+#definition(title: [$epsilon$-steadiness], [
+    let $epsilon > 0$, then sequence $(a_n)_(n=0)^infinity$ is *$epsilon$-steady* iff $forall j, k in NN, s0 d(a_j, a_k) <= epsilon$
+]) <epsilon_steadiness_definition>
+
+#definition(title: [eventual $epsilon$-steadiness], [
+    let $epsilon > 0$, then sequence $(a_n)_(n=0)^infinity$ is *eventually $epsilon$-steady* iff $(a_n)_(n=N)^infinity$ is $epsilon$-steady for some $N in NN$
+]) <eventual_epsilon_steadiness_definition>
+
+#definition(title: "Cauchy sequences", [
+    sequence $(a_n)_(n=0)^n subset QQ$ is *Cauchy sequence* iff $forall epsilon in QQ, s0 epsilon > 0$ the sequence is eventually $epsilon$-steady
+]) <cauchy_sequence_definition>
+
+#proposition([
+    sequence $a_n := 1/n$ is a Cauchy sequence
+]) <1_n_cauchy_sequence_proposition>
+
+#definition(title: "bounded sequences", [
+    let $M in QQ, s0 M >= 0, s0 k in NN$, then $(a_n)_(n=0)^k$ is *bounded* by $M$ iff $forall n in NN, s0 n <= k, s0 abs(a_n) <= M$
+
+    infinite sequence $(a_n)_(n=0)^infinity$ is *bounded* by $M$ iff $forall n in NN, s0 n >= 0, s0 abs(a_n) <= M$
+]) <bounded_sequence_definition>
+
+#lemma([
+    every finite sequence is bounded
+]) <finite_sequence_bounded_lemma>
+
+#lemma([
+    every Cauchy sequence is bounded
+]) <cauchy_sequence_bounded_lemma>
+
