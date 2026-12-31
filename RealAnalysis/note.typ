@@ -1031,3 +1031,27 @@
     every Cauchy sequence is bounded
 ]) <cauchy_sequence_bounded_lemma>
 
+== Equivalent Cauchy Sequences
+
+#definition(title: [$epsilon$-close sequences], [
+    let $(a_n)_(n=0)^infinity, (b_n)_(n=0)^infinity$ be sequences, let $epsilon in QQ_(>0)$, then $(a_n)_(n=0)^infinity$ is *$epsilon$-close* to $(b_n)_(n=0)^infinity$ iff $abs(a_n - b_n) < epsilon$ for all $n in NN$
+]) <epsilon_close_sequence_definition>
+
+#definition(title: [eventually $epsilon$-close sequences], [
+    let $(a_n)_(n=0)^infinity, (b_n)_(n=0)^infinity$ be sequences, let $epsilon in QQ_(>0)$, then $(a_n)_(n=0)^infinity$ is *eventually $epsilon$-close* to $(b_n)_(n=0)^infinity$ iff $exists N in NN, s0 (a_n)_(n=N)^infinity, (b_n)_(n=N)^infinity$ are $epsilon$-close
+]) <eventually_epsilon_close_sequence_definition>
+
+#definition(title: "equivalent sequences", [
+    sequence $(a_n)_(n=0)^infinity, (b_n)_(n=0)^infinity$ are *equivalent* iff $forall epsilon in QQ_(>0), s0 (a_n)_(n=0)^infinity$ and $(b_n)_(n=0)^infinity$ are eventually $epsilon$-close
+]) <equivalent_sequence_definition>
+
+#proposition([
+    let $(a_n)_(n=0)^infinity, (b_n)_(n=0)^infinity$ be sequence with $a_n := 1 + 10^(-n)$, and $b_n := 1 - 10^(-n)$, then the sequences $(a_n)_(n=0)^infinity, (b_n)_(n=0)^infinity$ are equivalent
+]) <equivalent_09999_10000_proposition>
+
+#exercise([
+    let $(a_n)_(n=0)^infinity, (b_n)_(n=0)^infinity subset QQ$ be sequences, let $epsilon in QQ_(>0)$
+    + if $(a_n)_(n=0)^infinity, (b_n)_(n=0)^infinity$ are equivalent sequences, then $(a_n)_(n=0)^infinity$ is Cauchy sequence iff $(b_n)_(n=0)^infinity$ is Cauchy sequence
+    + if $(a_n)_(n=0)^infinity, (b_n)_(n=0)^infinity$ are eventually $epsilon$-close, then $(a_n)_(n=0)^infinity$ is bounded iff $(b_n)_(n=0)^infinity$ is bounded
+]) <equivalent_cauchy_sequence_exercise>
+
