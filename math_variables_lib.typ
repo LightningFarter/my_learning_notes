@@ -113,7 +113,7 @@
 #let deftxt(id) = context [ Definition #counter("ch").at(id).first().#counter("sch").at(id).first().#( counter("def").at(id).first()+1 )]
 #let extxt(id) = context [ Example #counter("ch").at(id).first().#counter("sch").at(id).first().#(counter("ex").at(id).first()+1 )]
 #let exetxt(id) = context [ Exercise #counter("ch").at(id).first().#counter("sch").at(id).first().#( counter("exr").at(id).first()+1 )]
-#let protxt(id) = context [ Problem #counter("pro").at(id).first()]
+#let probtxt(id) = context [ Problem #counter("pro").at(id).first()]
 
 #let axmref(id) = link(id, axmtxt(id))
 #let theref(id) = link(id, thetxt(id))
@@ -123,7 +123,7 @@
 #let defref(id) = link(id, deftxt(id))
 #let exref(id)  = link(id, extxt(id))
 #let exeref(id) = link(id, exetxt(id))
-#let proref(id) = link(id, protxt(id))
+#let probref(id) = link(id, probtxt(id))
 
 #let s0 = h(0.2cm)
 #let h0 = h(0.5cm)

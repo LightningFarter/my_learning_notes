@@ -1055,3 +1055,103 @@
     + if $(a_n)_(n=0)^infinity, (b_n)_(n=0)^infinity$ are eventually $epsilon$-close, then $(a_n)_(n=0)^infinity$ is bounded iff $(b_n)_(n=0)^infinity$ is bounded
 ]) <equivalent_cauchy_sequence_exercise>
 
+== The Construction of the Real Numbers
+
+#let LIM=$op("LIM", limits:#true)$
+
+#definition(title: "real numbers", [
+    let $(a_n)_(n=0)^infinity, (b_n)_(n=0)^infinity subset QQ$ be Cauchy sequence \
+    define *real number* of form $LIM_(n->infinity) a_n$ \
+    two real numbers $LIM_(n->infinity) a_n = LIM_(n->infinity) b_n <=> (a_n)_(n=0)^infinity, (b_n)_(n=0)^infinity$ are equivalent Cauchy sequence \
+    the set of all real numbers is denoted as $RR$
+]) <real_numbers_definition>
+
+#proposition([
+    let $x = LIM_(n->infinity) a_n, s0 y = LIM_(n->infinity) b_n, s0 z = LIM_(n->infinity) c_n in RR$, then
+    - $x = x$
+    - $x = y => y = x$
+    - $x = y and y = z => x = z$
+]) <formal_limit_well_defined_proposition>
+
+#definition(title: "addition of reals", [
+    let $x = LIM_(n->infinity) a_n, s0 y = LIM_(n->infinity) b_n in RR$, then define
+    $
+        x + y := LIM_(n->infinity) (a_n + b_n)
+    $
+]) <addition_of_reals_definition>
+
+#lemma([
+    let $x = LIM_(n->infinity) a_n, s0 y = LIM_(n->infinity) b_n in RR$, then $x + y in RR$
+]) <sum_cauchy_sequence_cauchy_lemma>
+
+#lemma([
+    let $x = LIM_(n->infinity) a_n, s0 y = LIM_(n->infinity) b_n, z = LIM_(n->infinity) c_n in RR$, and let $x = z$, then
+    $
+        x + y = z + y
+    $
+]) <sum_equiv_cauchy_seq_equiv_lemma>
+
+#definition(title: "multiplication of reals", [
+    let $x = LIM_(n->infinity) a_n, s0 y = LIM_(n->infinity) b_n in RR$, then define
+    $
+        x y := LIM_(n->infinity) a_n b_n
+    $
+]) <multiplication_real_definition>
+
+#proposition([
+    let $x = LIM_(n->infinity) a_n, s0 y = LIM_(n->infinity) b_n, s0 z = LIM_(n->infinity) c_n in RR$, then
+    - $x y in RR$
+    - if $x = z$, then $x y = z y$
+]) <multiplication_well_define_real_proposition>
+
+#definition(title: "embed rational into reals", [
+    let $q in QQ$, then denote $q := LIM_(n->infinity) q in RR$ \
+    let $r,s in RR$, denote
+    - $-r := (-1) times r$
+    - $r - s := r + (-s)$
+]) <embed_rational_real_definition>
+
+#proposition([
+    all laws of algebra from #proref(<algebra_integer_ring_proposition>) hold not only for integers but also for reals
+]) <law_algebra_real_proposition>
+
+#definition(title: "sequences bounded away from zero", [
+    let $(a_n)_(n=1)^infinity subset QQ$, it is *bounded away from zero* iff $exists c in QQ, s0 c > 0, |a_n| >= c s0 forall n >= 1$
+]) <sequence_bounded_away_zero_definition>
+
+#lemma([
+    let $x in RR, s0 x != 0$, then $x = LIM_(n->infinity) a_n$ for some Cauchy sequence $(a_n)_(n=0)^infinity$ which is bounded away from zero
+]) <real_sequence_bounded_from_zero_lemma>
+
+#lemma([
+    let $(a_n)_(n=0)^infinity$ is Cauchy sequence bounded away from zero, then $(a_n^(-1))_(n=0)^infinity$ is also Cauchy sequence
+]) <cauchy_reciprocal_cauchy_lemma>
+
+#definition(title: "reciprocals of real numbers", [
+    let $x in RR, x != 0$, let $(a_n)_(n=0)^infinity$ be Cauchy sequence bounded away from zero such that \ $x = LIM_(n->infinity) a_n$, then define
+    $
+        x^(-1) := LIM_(n->infinity) a_n^(-1)
+    $
+]) <reciprocal_real_definition>
+
+#lemma([
+    let $(a_n)_(n=0)^infinity, (b_n)_(n=0)^infinity$ be Cauchy sequences bounded away from zero with then
+    $
+        LIM_(n->infinity) a_n = LIM_(n->infinity) b_n => LIM_(n->infinity) a_n^(-1) = LIM_(n->infinity) b_n^(-1)
+    $
+]) <reciprocal_real_well_define_lemma>
+
+#definition(title: "division or real", [
+    let $x, y in RR$, then define
+    $
+        x / y := x times y^(-1)
+    $
+]) <division_real_definition>
+
+#exercise([
+    let $a, b in RR, s0 (a_n)_(n=0)^infinity, (b_n)_(n=0)^infinity subset QQ$
+    + $a = b <=> LIM_(n->infinity) a = LIM_(n->infinity) b$
+    + let $(a_n)_(n=0)^infinity$ be bounded and equivalent to $(b_n)_(n=0)^infinity$, then $(b_n)_(n=0)^infinity$ is also bounded
+    + $LIM_(n->infinity) 1/n = 0$
+]) <construction_of_real_exercise>
+
